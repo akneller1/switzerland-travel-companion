@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#174f45">
+  <title>Yelena & Sasha’s Switzerland Trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div>
+      <div class="eyebrow">SWITZERLAND · AUGUST 8–19, 2026</div>
+      <h1>Yelena & Sasha’s Trip</h1>
+    </div>
+    <div class="header-actions">
+      <span id="syncStatus" class="sync-status">Connecting…</span>
+      <button id="editAccessBtn" class="btn secondary">Unlock editing</button>
+      <button id="printBtn" class="btn primary">Print itinerary</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero no-print">
+      <div class="hero-copy">
+        <span class="pill">12-day itinerary</span>
+        <h2>Your trip, one day at a time.</h2>
+        <p>See what is happening today, what comes next, and keep flights, hotels, reservations, transportation, and activities organized.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="mountain mountain-back"></div>
+        <div class="mountain mountain-front"></div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid no-print">
+      <article class="summary-card"><span class="label">Today</span><h3 id="todayTitle">Trip begins August 8</h3><p id="todaySummary">Your itinerary is ready.</p></article>
+      <article class="summary-card"><span class="label">Next up</span><h3 id="nextTitle">Arrival day</h3><p id="nextSummary">Open a day to see details.</p></article>
+      <article class="summary-card"><span class="label">Trip progress</span><h3><span id="completeCount">0</span> of 12 days planned</h3><div class="progress"><div id="progressBar"></div></div></article>
+    </section>
+
+    <nav class="view-switcher no-print">
+      <button id="itineraryTab" class="view-tab active">Itinerary</button>
+      <button id="editTab" class="view-tab hidden">Edit trip</button>
+    </nav>
+
+    <section id="itineraryWorkspace" class="itinerary-view no-print"></section>
+
+    <section id="editWorkspace" class="planner-layout hidden">
+      <aside class="date-nav no-print">
+        <div class="nav-heading"><h3>Trip days</h3><span id="saveStatus">Shared online</span></div>
+        <div id="dateList" class="date-list"></div>
+      </aside>
+      <section class="day-panel"><div id="dayEditor"></div></section>
+    </section>
+
+    <section id="printItinerary" class="print-itinerary print-only"></section>
+  </main>
+
+  <dialog id="pinDialog">
+    <form method="dialog" class="pin-card">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <div class="eyebrow">EDITOR ACCESS</div>
+      <h2>Unlock the trip</h2>
+      <p>Enter the four-digit editing PIN.</p>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+      <div id="pinMessage" class="error-message"></div>
+      <button id="pinSubmit" type="button" class="btn primary wide">Unlock editing</button>
+    </form>
+  </dialog>
+
+  <footer class="no-print">Changes sync automatically to the shared itinerary.</footer>
+
+  <script src="/api/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
